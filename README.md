@@ -53,4 +53,4 @@ Le pipeline d'intégration continue (`.gitlab-ci.yml`) automatise les étapes su
 * **Artefacts** : Les matrices de confusion et les courbes PR comparatives sont journalisées automatiquement dans MLflow pour chaque run. 
 
 ## Équipe
- **Auteurs** : [Klein TENE] & [Dylan WAFO] 
+ **Auteurs** : Klein TENE & Dylan WAFO 
