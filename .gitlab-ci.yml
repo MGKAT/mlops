@@ -22,8 +22,12 @@ linting:
 # --- STAGE 2 : TESTS UNITAIRES 
 unit_tests:
   stage: test
+  image: python:3.13-slim
   script:
-    - pytest tests/              # Le pipeline échoue si un test rate 
+    - pip install --upgrade pip
+    - pip install pytest pandas numpy scikit-learn  # Installe le nécessaire
+    - pip install -e .  # Pour que pytest trouve le dossier 'src'
+    - pytest test/              # Le pipeline échoue si un test rate 
 
 # --- STAGE 3 : ENTRAÎNEMENT AUTOMATISÉ 
 training:
