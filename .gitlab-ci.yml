@@ -35,7 +35,9 @@ training:
   script:
     - mkdir -p data/raw                         
     - python -c "import pandas as pd; cols = ['V'+str(i) for i in range(1,29)] + ['Amount', 'Class']; 
-      df = pd.DataFrame([[0.0]*30], columns=cols); df.to_csv('data/raw/creditcard.csv', index=False)"    
+      data = [[0.0]*29 + [i%2] for i in range(10)]; 
+      df = pd.DataFrame(data, columns=cols); 
+      df.to_csv('data/raw/creditcard.csv', index=False)"    
     - pip install pandas numpy scikit-learn mlflow
     - export PYTHONPATH=$PYTHONPATH:$(pwd)
     - export MLFLOW_TRACKING_URI=mlruns
