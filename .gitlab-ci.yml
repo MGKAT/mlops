@@ -31,9 +31,11 @@ unit_tests:
 # --- STAGE 3 : ENTRAÎNEMENT AUTOMATISÉ 
 training:
   stage: train
-  variables:
-    MLFLOW_TRACKING_URI: "http://mlflow-ui:5000" # URI du serveur local
+  image: python:3.13-slim
   script:
-    - python src/models/train.py  # Entraînement déclenché par le pipeline
+    - pip install pandas numpy scikit-learn mlflow
+    - export PYTHONPATH=$PYTHONPATH:$(pwd)
+    - export MLFLOW_TRACKING_URI=mlruns
+    - python src/models/train.py
   only:
-    - main                        # Ne lance l'entraînement que sur la branche principale
+    - main                        # l'entraînement que sur la branche principalevest lancé
