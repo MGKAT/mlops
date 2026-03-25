@@ -33,6 +33,9 @@ training:
   stage: train
   image: python:3.13-slim
   script:
+    - apt-get update && apt-get install -y wget  
+    - mkdir -p data/raw                         
+    - wget -O data/raw/creditcard.csv https://ton-lien-vers-le-dataset.com/data.csv
     - pip install pandas numpy scikit-learn mlflow
     - export PYTHONPATH=$PYTHONPATH:$(pwd)
     - export MLFLOW_TRACKING_URI=mlruns
