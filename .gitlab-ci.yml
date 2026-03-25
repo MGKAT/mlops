@@ -36,6 +36,7 @@ training:
     - pip install pandas numpy scikit-learn mlflow
     - export PYTHONPATH=$PYTHONPATH:$(pwd)
     - export MLFLOW_TRACKING_URI=mlruns
+    - python src/preprocessing/cleaning.py
     - python src/models/train.py
   only:
     - main                        # l'entraînement que sur la branche principalevest lancé
