@@ -18,7 +18,8 @@ def evaluate_all_models():
 
     # On crée le dictionnaire nom_modele: run_id dynamiquement
     run_dict = {
-        run.data.params.get("model_type", "model"): run.info.run_id for run in runs
+        run.data.params.get("model_type", "model"): run.info.run_id
+        for run in runs
     }
 
     # Chargement des données de test
@@ -55,7 +56,7 @@ def evaluate_all_models():
         ax_pr.set_title("Comparaison des Courbes Précision-Rappel")
         fig_cm.tight_layout()
 
-        # 2. ENVOI VERS MLFLOW (C'est ce qui te donne les points !) [cite: 59, 75]
+        # 2. ENVOI VERS MLFLOW
         mlflow.log_figure(fig_pr, "comparison_pr_curves.png")
         mlflow.log_figure(fig_cm, "comparison_matrices.png")
 
