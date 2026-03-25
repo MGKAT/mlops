@@ -35,9 +35,7 @@ def clean_data(
     return data
 
 
-def split_data(
-    input_path_clean, x_train_path, y_train_path, x_test_path, y_test_path
-):
+def split_data(input_path_clean, x_train_path, y_train_path, x_test_path, y_test_path):
     data_cleaned = pd.read_csv(input_path_clean)
 
     # Séparation des caractéristiques (X) et de la cible (y)
@@ -59,9 +57,7 @@ def split_data(
 
 
 if __name__ == "__main__":
-    clean_data(
-        "data/raw/creditcard.csv", "data/processed/creditcard_cleaned.csv"
-    )
+    clean_data("data/raw/creditcard.csv", "data/processed/creditcard_cleaned.csv")
     split_data(
         "data/processed/creditcard_cleaned.csv",
         "data/processed/X_train.csv",

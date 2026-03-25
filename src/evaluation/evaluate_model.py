@@ -18,8 +18,7 @@ def evaluate_all_models():
 
     # On crée le dictionnaire nom_modele: run_id dynamiquement
     run_dict = {
-        run.data.params.get("model_type", "model"): run.info.run_id
-        for run in runs
+        run.data.params.get("model_type", "model"): run.info.run_id for run in runs
     }
 
     # Chargement des données de test
