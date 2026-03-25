@@ -1,0 +1,36 @@
+# Définition des étapes du pipeline
+stages:
+  - quality
+  - test
+  - train
+
+# Image Docker par défaut pour exécuter les scripts
+image: python:3.13-slim
+
+# Installation des dépendances avant chaque job 
+before_script:
+  - pip install --no-cache-dir -r requirements.txt
+
+# --- STAGE 1 : QUALITÉ DU CODE
+linting:
+  stage: quality
+  script:
+    - pip install flake8 black
+    - black --check src/         # Vérifie le formatage 
+    - flake8 src/                # Analyse statique 
+
+# --- STAGE 2 : TESTS UNITAIRES 
+unit_tests:
+  stage: test
+  script:
+    - pytest tests/              # Le pipeline échoue si un test rate 
+
+# --- STAGE 3 : ENTRAÎNEMENT AUTOMATISÉ 
+training:
+  stage: train
+  variables:
+    MLFLOW_TRACKING_URI: "http://mlflow-ui:5000" # URI du serveur local
+  script:
+    - python src/models/train.py  # Entraînement déclenché par le pipeline
+  only:
+    - main                        # Ne lance l'entraînement que sur la branche principale

@@ -1,0 +1,7 @@
+# Ignorer les datasets volumineux
+data/raw/*.csv
+data/processed/*.csv
+mlruns/
+.venv/
+__pycache__/
+.DS_Store

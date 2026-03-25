@@ -1,0 +1,21 @@
+# Configuration du pipeline de détection de fraude
+experiment_name: "Detection_Fraude_Credit"
+
+# Paramètres des modèles 
+models:
+  logistic_regression:
+    max_iter: 1000
+    random_state: 42
+    class_weight: "balanced"
+  
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    random_state: 42
+    class_weight: "balanced"
+
+  xgboost:
+    n_estimators: 100
+    max_depth: 10
+    random_state: 42
+    scale_pos_weight: 580  # Gestion du déséquilibre (nombre de négatifs / nombre de positifs)

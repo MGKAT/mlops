@@ -1,0 +1,23 @@
+services:
+  mlflow-ui:
+    image: ghcr.io/mlflow/mlflow:latest
+    container_name: mlflow-ui
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/app/mlruns
+    command: mlflow ui --host 0.0.0.0 --port 5000 --backend-store-uri /app/mlruns
+
+  model_training:
+    build: 
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: model_training
+    network_mode: host
+    environment:
+      - MLFLOW_TRACKING_URI=http://127.0.0.1:5000
+      
+    command: python src/models/train.py
+    volumes:
+      - ./mlruns:/app/mlruns
+      - ./data:/app/data
