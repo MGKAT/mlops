@@ -24,9 +24,8 @@ unit_tests:
   stage: test
   image: python:3.13-slim
   script:
-    - pip install --upgrade pip
     - pip install pytest pandas numpy scikit-learn  # Installe le nécessaire
-    - pip install -e .  # Pour que pytest trouve le dossier 'src'
+    - export PYTHONPATH=$PYTHONPATH:$(pwd)  
     - pytest test/              # Le pipeline échoue si un test rate 
 
 # --- STAGE 3 : ENTRAÎNEMENT AUTOMATISÉ 
